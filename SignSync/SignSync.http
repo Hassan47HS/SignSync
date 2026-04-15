@@ -1,0 +1,6 @@
+@SignSync_HostAddress = http://localhost:5276
+
+GET {{SignSync_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
