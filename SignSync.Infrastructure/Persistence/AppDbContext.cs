@@ -18,5 +18,6 @@ namespace SignSync.Infrastructure.Persistence
         public DbSet<Employee> Employees { get; set; }
         public DbSet<Company> Companies { get; set; }
         public DbSet<Template> Templates { get; set; }
+        public DbSet<CompanyUser> CompanyUsers { get; set; }
     }
 }

@@ -1,19 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using SignSync.Domain.Common;
 
-namespace SignSync.Domain.Entities
+namespace SignSync.Domain.Entities;
+
+public class Employee : BaseEntity
 {
-    public class Employee
-    {
-        public Guid Id { get; set; }
-        public Guid CompanyId { get; set; }
+    public Guid CompanyId { get; set; }
 
-        public string? Name { get; set; }
-        public string? Title { get; set; }
-        public string? Email { get; set; }
-        public string? Phone { get; set; }
-    }
+    public string Name { get; set; } = string.Empty;
+
+    public string Title { get; set; } = string.Empty;
+
+    public string Email { get; set; } = string.Empty;
+
+    public string Phone { get; set; } = string.Empty;
 }

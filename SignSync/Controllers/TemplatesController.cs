@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using SignSync.Application.DTOs;
 using SignSync.Application.Interfaces;
 
 namespace SignSync.Controllers
 {
+    [Authorize(Roles = "Owner")]
     [ApiController]
     [Route("api/[controller]")]
     public class TemplatesController : ControllerBase
@@ -22,9 +24,9 @@ namespace SignSync.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Get(Guid companyId)
+        public async Task<IActionResult> Get()
         {
-            return Ok(await _service.GetByCompanyAsync(companyId));
+            return Ok(await _service.GetByCompanyAsync());
         }
     }
 }
