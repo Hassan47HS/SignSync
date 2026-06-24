@@ -1,7 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using SignSync.Application.DTOs;
 using SignSync.Application.Interfaces;
 
+[Authorize(Roles = "Owner")]
 [ApiController]
 [Route("api/[controller]")]
 public class EmployeesController : ControllerBase
@@ -14,9 +16,9 @@ public class EmployeesController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> Get(Guid companyId)
+    public async Task<IActionResult> Get()
     {
-        var result = await _service.GetAllAsync(companyId);
+        var result = await _service.GetAllAsync();
         return Ok(result);
     }
 

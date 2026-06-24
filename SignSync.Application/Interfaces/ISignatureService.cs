@@ -2,6 +2,8 @@
 {
     public interface ISignatureService
     {
-        Task<string> GenerateAsync(Guid employeeId, Guid templateId);
+        Task<string> GenerateAsync(
+            Guid employeeId,
+            Guid templateId);
     }
 }
