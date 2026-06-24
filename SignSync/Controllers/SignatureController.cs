@@ -1,8 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using SignSync.Application.Interfaces;
 
 namespace SignSync.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class SignatureController : ControllerBase
@@ -15,9 +17,14 @@ namespace SignSync.Controllers
         }
 
         [HttpGet("generate")]
-        public async Task<IActionResult> Generate(Guid employeeId, Guid templateId)
+        public async Task<IActionResult> Generate(
+            Guid employeeId,
+            Guid templateId)
         {
-            var result = await _service.GenerateAsync(employeeId, templateId);
+            var result = await _service.GenerateAsync(
+                employeeId,
+                templateId);
+
             return Ok(result);
         }
     }

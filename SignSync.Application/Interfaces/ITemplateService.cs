@@ -10,6 +10,6 @@ namespace SignSync.Application.Interfaces
     public interface ITemplateService
     {
         Task<TemplateDto> CreateAsync(TemplateDto dto);
-        Task<List<TemplateDto>> GetByCompanyAsync(Guid companyId);
+        Task<List<TemplateDto>> GetByCompanyAsync();
     }
 }

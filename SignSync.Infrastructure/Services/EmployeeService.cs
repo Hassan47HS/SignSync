@@ -9,20 +9,24 @@ namespace SignSync.Infrastructure.Services
     public class EmployeeService : IEmployeeService
     {
         private readonly AppDbContext _context;
+        private readonly ICurrentUserService _currentUser;
 
-        public EmployeeService(AppDbContext context)
+        public EmployeeService(AppDbContext context, ICurrentUserService currentUser)
         {
             _context = context;
+            _currentUser = currentUser;
+
         }
 
-        public async Task<List<EmployeeDto>> GetAllAsync(Guid companyId)
+        public async Task<List<EmployeeDto>> GetAllAsync()
         {
+            var companyId = _currentUser.CompanyId;
+
             return await _context.Employees
                 .Where(x => x.CompanyId == companyId)
                 .Select(x => new EmployeeDto
                 {
                     Id = x.Id,
-                    CompanyId = x.CompanyId,
                     Name = x.Name,
                     Title = x.Title,
                     Email = x.Email,
@@ -36,7 +40,7 @@ namespace SignSync.Infrastructure.Services
             var entity = new Employee
             {
                 Id = Guid.NewGuid(),
-                CompanyId = dto.CompanyId,
+                CompanyId = _currentUser.CompanyId,
                 Name = dto.Name,
                 Title = dto.Title,
                 Email = dto.Email,

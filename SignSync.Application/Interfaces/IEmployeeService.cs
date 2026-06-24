@@ -4,7 +4,7 @@ namespace SignSync.Application.Interfaces
 {
     public interface IEmployeeService
     {
-        Task<List<EmployeeDto>> GetAllAsync(Guid companyId);
+        Task<List<EmployeeDto>> GetAllAsync();
         Task<EmployeeDto> CreateAsync(EmployeeDto dto);
     }
 }
